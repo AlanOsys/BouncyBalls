@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<head>
+<title>Balls</title>
+
+<style type="text/css">
+body{
+    background-color: rgb(148, 148, 148);
+}
+.Horse{
+    width: 20px;
+    height: 20px;
+    background-color: transparent;
+    position: absolute;
+    left: 40px;
+    top: 40px;
+    border-radius: 20px;
+}
+#Reward{
+    position: absolute;
+    left: 130px;
+    top: 300px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50px;
+}
+#BetElement{
+    position: absolute;
+    left: 900px;
+}
+#BetElement div{
+    position: relative;
+    width: 50px;
+    height: 50px;
+}
+
+#BetElement button{
+    
+    margin-bottom: 15px;
+}
+
+#Win{
+    position: absolute;
+    left: 1000px;
+    top: 100px;
+}
+#Lost{
+    position: absolute;
+    left: 1000px;
+    top: 120px;
+
+}
+</style>
+
+</head>
+
+<body>
+    <!--<p id="Win">Win: 9</p>
+    <p id="Lost">Lost: 49</p>-->
+    <div class = "Wall" style="width: 11px;height: 690px;background-color: black; position: absolute;left: 0;top: 0px;" id="TopBoundary"></div>
+    <div class = "Wall" style="width: 1535px;height: 11px;background-color: black; position: absolute;left: 0;top: 0px;" id="LeftBoundary"></div>
+    <div class = "Wall" style="width: 1535px;height: 11px;background-color: black; position: absolute;left: 0px;top: 680px;" id="BottomBoundary"></div>
+    <div class = "Wall" style="width: 11px;height: 690px;background-color: black; position: absolute;left: 1525px;top: 000px;" id="RightBoundary"></div>
+
+
+    
+<script>
+
+
+BoioNames = ["Lizard","MagicDartFrog","BatUm","Cultist","CursedMummy","Druid","InsectBrothers"]//,"FrisbeeWoman"]
+RewardImages = ["Bone","gold","Halo","Hourglass","Lava_ruin","Melty","Seaweed","Seeds","PieceOfCosmos"]
+BoioColors = ['purple','cyan','blue',"green",'red','orange','yellow']
+BoioColorImages = []//['purple','cyan']
+HorseArray = []
+BoundaryArray = []
+
+
+
+
+console.log(BoundaryArray)
+function MakeMaze(MazeValue){
+    BoioColorImages = []//['purple','cyan']
+HorseArray = []
+BoundaryArray = []
+BetButtons = []
+    if(true){
+
+    
+        MazeWall = document.createElement("div")
+        MazeWall.className = "Wall"
+        MazeWall.style.width = "11px"
+        MazeWall.style.height = "400px"
+        MazeWall.style.left = "200px"
+        MazeWall.style.top = "200px"
+        MazeWall.style.position = "absolute"
+        MazeWall.style.backgroundColor = "black"
+        document.body.appendChild(MazeWall)
+
+        MazeWall = document.createElement("div")
+        MazeWall.className = "Wall"
+        MazeWall.style.width = "11px"
+        MazeWall.style.height = "100px"
+        MazeWall.style.left = "400px"
+        MazeWall.style.top = "201px"
+        MazeWall.style.position = "absolute"
+        MazeWall.style.backgroundColor = "black"
+        document.body.appendChild(MazeWall)
+
+        MazeWall = document.createElement("div")
+        MazeWall.className = "Wall"
+        MazeWall.style.width = "11px"
+        MazeWall.style.height = "100px"
+        MazeWall.style.left = "400px"
+        MazeWall.style.top = "401px"
+        MazeWall.style.position = "absolute"
+        MazeWall.style.backgroundColor = "black"
+        document.body.appendChild(MazeWall)
+
+
+
+        MazeWall = document.createElement("div")
+        MazeWall.className = "Wall"
+        MazeWall.style.width = "200px"
+        MazeWall.style.height = "11px"
+        MazeWall.style.left = "200px"
+        MazeWall.style.top = "460px"
+        MazeWall.style.position = "absolute"
+        MazeWall.style.backgroundColor = "black"
+        document.body.appendChild(MazeWall)
+
+
+        MazeWall = document.createElement("div")
+        MazeWall.className = "Wall"
+        MazeWall.style.width = "200px"
+        MazeWall.style.height = "11px"
+        MazeWall.style.left = "600px"
+        MazeWall.style.top = "460px"
+        MazeWall.style.position = "absolute"
+        MazeWall.style.backgroundColor = "black"
+        document.body.appendChild(MazeWall)
+
+
+        MazeWall = document.createElement("div")
+        MazeWall.className = "Wall"
+        MazeWall.style.width = "200px"
+        MazeWall.style.height = "11px"
+        MazeWall.style.left = "600px"
+        MazeWall.style.top = "200px"
+        MazeWall.style.position = "absolute"
+        MazeWall.style.backgroundColor = "black"
+        document.body.appendChild(MazeWall)
+
+        MazeWall = document.createElement("div")
+        MazeWall.className = "Wall"
+        MazeWall.style.width = "200px"
+        MazeWall.style.height = "11px"
+        MazeWall.style.left = "400px"
+        MazeWall.style.top = "200px"
+        MazeWall.style.position = "absolute"
+        MazeWall.style.backgroundColor = "black"
+        document.body.appendChild(MazeWall)
+
+
+
+        MazeWall = document.createElement("div")
+        MazeWall.className = "Wall"
+        MazeWall.style.width = "11px"
+        MazeWall.style.height = "100px"
+        MazeWall.style.left = "600px"
+        MazeWall.style.top = "201px"
+        MazeWall.style.position = "absolute"
+        MazeWall.style.backgroundColor = "black"
+        document.body.appendChild(MazeWall)
+
+        MazeWall = document.createElement("div")
+        MazeWall.className = "Wall"
+        MazeWall.style.width = "11px"
+        MazeWall.style.height = "100px"
+        MazeWall.style.left = "600px"
+        MazeWall.style.top = "401px"
+        MazeWall.style.position = "absolute"
+        MazeWall.style.backgroundColor = "black"
+        document.body.appendChild(MazeWall)
+
+
+
+        Reward = document.createElement("div")
+        Reward.style.backgroundColor='white'//Image = "url(Images/Materials/"+RewardImages[Math.floor(Math.random()*RewardImages.length)]+".png)"
+        Reward.id = "Reward"
+        Reward.style.left = "700px"
+        Reward.style.top = "525px"
+        document.body.appendChild(Reward)
+
+    }
+
+
+
+    else if(MazeValue == 1){
+
+    
+    MazeWall = document.createElement("div")
+    MazeWall.className = "Wall"
+    MazeWall.style.width = "11px"
+    MazeWall.style.height = "300px"
+    MazeWall.style.left = "200px"
+    MazeWall.style.top = "200px"
+    MazeWall.style.position = "absolute"
+    MazeWall.style.backgroundColor = "black"
+    document.body.appendChild(MazeWall)
+
+    MazeWall = document.createElement("div")
+    MazeWall.className = "Wall"
+    MazeWall.style.width = "200px"
+    MazeWall.style.height = "11px"
+    MazeWall.style.left = "0px"
+    MazeWall.style.top = "200px"
+    MazeWall.style.position = "absolute"
+    MazeWall.style.backgroundColor = "black"
+    document.body.appendChild(MazeWall)
+
+
+    MazeWall = document.createElement("div")
+    MazeWall.className = "Wall"
+    MazeWall.style.width = "200px"
+    MazeWall.style.height = "11px"
+    MazeWall.style.left = "400px"
+    MazeWall.style.top = "200px"
+    MazeWall.style.position = "absolute"
+    MazeWall.style.backgroundColor = "black"
+    document.body.appendChild(MazeWall)
+
+    MazeWall = document.createElement("div")
+    MazeWall.className = "Wall"
+    MazeWall.style.width = "300px"
+    MazeWall.style.height = "11px"
+    MazeWall.style.left = "400px"
+    MazeWall.style.top = "400px"
+    MazeWall.style.position = "absolute"
+    MazeWall.style.backgroundColor = "black"
+    document.body.appendChild(MazeWall)
+
+
+    MazeWall = document.createElement("div")
+    MazeWall.className = "Wall"
+    MazeWall.style.width = "150px"
+    MazeWall.style.height = "11px"
+    MazeWall.style.left = "111px"
+    MazeWall.style.top = "400px"
+    MazeWall.style.position = "absolute"
+    MazeWall.style.backgroundColor = "black"
+    document.body.appendChild(MazeWall)
+
+    MazeWall = document.createElement("div")
+    MazeWall.className = "Wall"
+    MazeWall.style.width = "11px"
+    MazeWall.style.height = "250px"
+    MazeWall.style.left = "450px"
+    MazeWall.style.top = "150px"
+    MazeWall.style.position = "absolute"
+    MazeWall.style.backgroundColor = "black"
+    document.body.appendChild(MazeWall)
+
+    Reward = document.createElement("div")
+Reward.style.backgroundColor='white'//Image = "url(Images/Materials/"+RewardImages[Math.floor(Math.random()*RewardImages.length)]+".png)"
+Reward.id = "Reward"
+document.body.appendChild(Reward)
+    }
+
+
+
+    else if(MazeValue == 2){
+
+        MazeWall = document.createElement("div")
+    MazeWall.className = "Wall"
+    MazeWall.style.width = "11px"
+    MazeWall.style.height = "200px"
+    MazeWall.style.left = "350px"
+    MazeWall.style.top = "250px"
+    MazeWall.style.position = "absolute"
+    MazeWall.style.backgroundColor = "black"
+    document.body.appendChild(MazeWall)
+
+
+    MazeWall = document.createElement("div")
+    MazeWall.className = "Wall"
+    MazeWall.style.width = "200px"
+    MazeWall.style.height = "11px"
+    MazeWall.style.left = "0px"
+    MazeWall.style.top = "400px"
+    MazeWall.style.position = "absolute"
+    MazeWall.style.backgroundColor = "black"
+    document.body.appendChild(MazeWall)
+
+    MazeWall = document.createElement("div")
+    MazeWall.className = "Wall"
+    MazeWall.style.width = "11px"
+    MazeWall.style.height = "200px"
+    MazeWall.style.left = "650px"
+    MazeWall.style.top = "200px"
+    MazeWall.style.position = "absolute"
+    MazeWall.style.backgroundColor = "black"
+    document.body.appendChild(MazeWall)
+
+
+    MazeWall = document.createElement("div")
+    MazeWall.className = "Wall"
+    MazeWall.style.width = "350px"
+    MazeWall.style.height = "11px"
+    MazeWall.style.left = "0px"
+    MazeWall.style.top = "250px"
+    MazeWall.style.position = "absolute"
+    MazeWall.style.backgroundColor = "black"
+    document.body.appendChild(MazeWall)
+//
+    MazeWall = document.createElement("div")
+    MazeWall.className = "Wall"
+    MazeWall.style.width = "100px"
+    MazeWall.style.height = "11px"
+    MazeWall.style.left = "350px"
+    MazeWall.style.top = "250px"
+    MazeWall.style.position = "absolute"
+    MazeWall.style.backgroundColor = "black"
+    document.body.appendChild(MazeWall)
+
+//
+    MazeWall = document.createElement("div")
+    MazeWall.className = "Wall"
+    MazeWall.style.width = "200"
+    MazeWall.style.height = "11px"
+    MazeWall.style.left = "0px"
+    MazeWall.style.top = "400px"
+    MazeWall.style.position = "absolute"
+    MazeWall.style.backgroundColor = "black"
+    document.body.appendChild(MazeWall)
+//
+MazeWall = document.createElement("div")
+    MazeWall.className = "Wall"
+    MazeWall.style.width = "100px"
+    MazeWall.style.height = "11px"
+    MazeWall.style.left = "550px"
+    MazeWall.style.top = "200px"
+    MazeWall.style.position = "absolute"
+    MazeWall.style.backgroundColor = "black"
+    document.body.appendChild(MazeWall)
+
+
+    MazeWall = document.createElement("div")
+    MazeWall.className = "Wall"
+    MazeWall.style.width = "100px"
+    MazeWall.style.height = "11px"
+    MazeWall.style.left = "350px"
+    MazeWall.style.top = "450px"
+    MazeWall.style.position = "absolute"
+    MazeWall.style.backgroundColor = "black"
+    document.body.appendChild(MazeWall)
+
+
+    MazeWall = document.createElement("div")
+    MazeWall.className = "Wall"
+    MazeWall.style.width = "150px"
+    MazeWall.style.height = "11px"
+    MazeWall.style.left = "650px"
+    MazeWall.style.top = "400px"
+    MazeWall.style.position = "absolute"
+    MazeWall.style.backgroundColor = "black"
+    document.body.appendChild(MazeWall)
+
+    Reward = document.createElement("div")
+Reward.style.backgroundColor='white'//Image = "url(Images/Materials/"+RewardImages[Math.floor(Math.random()*RewardImages.length)]+".png)"
+Reward.id = "Reward"
+document.body.appendChild(Reward)
+    }
+
+    else if(MazeValue == 3){
+        MazeWall = document.createElement("div")
+        MazeWall.className = "Wall"
+        MazeWall.style.width = "150px"
+        MazeWall.style.height = "11px"
+        MazeWall.style.left = "650px"
+        MazeWall.style.top = "450px"
+        MazeWall.style.position = "absolute"
+        MazeWall.style.backgroundColor = "black"
+        document.body.appendChild(MazeWall)
+
+
+        MazeWall = document.createElement("div")
+        MazeWall.className = "Wall"
+        MazeWall.style.width = "400px"
+        MazeWall.style.height = "11px"
+        MazeWall.style.left = "0px"
+        MazeWall.style.top = "150px"
+        MazeWall.style.position = "absolute"
+        MazeWall.style.backgroundColor = "black"
+        document.body.appendChild(MazeWall)
+
+
+        MazeWall = document.createElement("div")
+        MazeWall.className = "Wall"
+        MazeWall.style.width = "400px"
+        MazeWall.style.height = "11px"
+        MazeWall.style.left = "400px"
+        MazeWall.style.top = "300px"
+        MazeWall.style.position = "absolute"
+        MazeWall.style.backgroundColor = "black"
+        document.body.appendChild(MazeWall)
+
+        MazeWall = document.createElement("div")
+        MazeWall.className = "Wall"
+        MazeWall.style.width = "200px"
+        MazeWall.style.height = "11px"
+        MazeWall.style.left = "600px"
+        MazeWall.style.top = "150px"
+        MazeWall.style.position = "absolute"
+        MazeWall.style.backgroundColor = "black"
+        document.body.appendChild(MazeWall)
+
+        MazeWall = document.createElement("div")
+        MazeWall.className = "Wall"
+        MazeWall.style.width = "11px"
+        MazeWall.style.height = "150px"
+        MazeWall.style.left = "500px"
+        MazeWall.style.top = "450px"
+        MazeWall.style.position = "absolute"
+        MazeWall.style.backgroundColor = "black"
+        document.body.appendChild(MazeWall)
+
+
+        MazeWall = document.createElement("div")
+        MazeWall.className = "Wall"
+        MazeWall.style.width = "11px"
+        MazeWall.style.height = "150px"
+        MazeWall.style.left = "300px"
+        MazeWall.style.top = "450px"
+        MazeWall.style.position = "absolute"
+        MazeWall.style.backgroundColor = "black"
+        document.body.appendChild(MazeWall)
+
+
+
+        Reward = document.createElement("div")
+        Reward.style.backgroundColor='white'//Image = "url(Images/Materials/"+RewardImages[Math.floor(Math.random()*RewardImages.length)]+".png)"
+        Reward.id = "Reward"
+        Reward.style.left = "700px"
+        Reward.style.top = "525px"
+        document.body.appendChild(Reward)
+    }
+}
+function Initialisation(){
+    
+    //MakeMaze(0)
+    
+    for(let i = 0;i<document.getElementsByClassName("Horse").length;i++){
+        while(document.getElementsByClassName("Horse").length > 0){
+            document.getElementsByClassName("Horse")[0].remove()
+        }
+    }
+
+        while(document.getElementsByClassName("Wall").length > 4){
+            document.getElementsByClassName("Wall")[document.getElementsByClassName("Wall").length-1].remove()
+        }
+    
+    if(document.getElementById("Reward")){
+        document.getElementById("Reward").remove()
+    }
+    
+     
+    MakeMaze(Math.floor(Math.random()*4))
+    for(let i=0;i<document.getElementsByClassName("Wall").length;i++){
+        BoundaryArray.push(document.getElementsByClassName("Wall")[i])
+    }
+    XArray = []
+    for(let i = 0;i<30;i++){
+        XArray.push(40*(i+1)+"px")
+    }
+    shuffle(XArray)
+    for(let i = 0;i<30;i++){
+        /**/Horse = document.createElement("div")
+        Horse.className = "Horse"
+        Horse.id = BoioNames[i]+i
+        Horse.value = ((Math.random()*3-2)+","+(Math.random()*3-2))
+        Horse.style.left = XArray[i]
+        Horse.style.top = "50px"
+        //if(i < BoioColorImages.length){
+            //Horse.style.backgroundImage = "url("+BoioColorImages[i]+".png)"
+            //Horse.style.backgroundColor = "transparent"
+        //}
+        //else{
+            if(i<BoioColors.length){
+
+                Horse.style.backgroundColor = BoioColors[i]
+            }else{
+                Horse.style.backgroundColor = 'white'
+            }
+            
+        //}
+        
+        //Horse.innerHTML = BoioNames[i]
+        Horse.style.color = "white"
+        document.body.appendChild(Horse)
+        HorseArray.push(Horse)
+    }
+    /*if(document.getElementById("BetElement")){
+        BetElement.remove()
+    }
+    BetElement = document.createElement('div')
+    BetElement.id = 'BetElement'
+    for(let i = 0;i<BoioNames.length;i++){
+        Color = document.createElement('div')
+        Color.style.backgroundColor = BoioColors[i]
+        ColorBet = document.createElement('button')
+        ColorBet.innerHTML = 'Bet '+BoioColors[i]
+        ColorBet.value = BoioNames[i]
+        ColorBet.onclick = function BetOnColor(){
+            console.log(BetButtons.length)
+            console.log(this.value)
+            for(let j = 0;j<BetButtons.length;j++){
+                
+                BetButtons[j].disabled = true
+            }
+            BetMade = document.createElement('div')
+            BetMade.id = "BetMade"
+            BetMade.innerHTML = 'Bet: '+BoioColors[i]
+            BetElement.appendChild(BetMade)
+        }
+        BetButtons.push(ColorBet)
+        BetElement.appendChild(Color)
+        BetElement.appendChild(ColorBet)
+
+    }
+    document.body.appendChild(BetElement)*/
+    
+}
+
+Initialisation()
+
+
+function shuffle(array) {
+  let currentIndex = array.length;
+
+  // While there remain elements to shuffle...
+  while (currentIndex != 0) {
+
+    // Pick a remaining element...
+    let randomIndex = Math.floor(Math.random() * currentIndex);
+    currentIndex--;
+
+    // And swap it with the current element.
+    [array[currentIndex], array[randomIndex]] = [
+      array[randomIndex], array[currentIndex]];
+  }
+  
+}
+
+const interval = setInterval(function() {
+    
+
+
+    for(let i = 0;i<HorseArray.length;i++){
+        for(let j = 0;j<HorseArray.length;j++){
+        
+            if(i!=j){
+                
+            
+                //console.log(parseFloat(HorseArray[i].style.left)+(parseFloat(HorseArray[i].value.split(",")[0])*1.2))
+                rect1 = HorseArray[i].getBoundingClientRect()
+            
+                rect2 = HorseArray[j].getBoundingClientRect()
+                var overlap = !(rect1.right < rect2.left || 
+                    rect1.left > rect2.right || 
+                    rect1.bottom < rect2.top || 
+                    rect1.top > rect2.bottom)
+                if(overlap){
+                    //console.log("OVERLAP")
+                    if(rect1.right >= rect2.left-2 && rect1.right <= rect2.left+10){
+                        HorseArray[i].value = String(((-2)))+","+String((Math.random()*3.9-1.9))
+                        HorseArray[j].value = String(((2)))+","+String((Math.random()*3.9-1.9))
+                        //console.log("Right")
+                    }
+                    if(rect1.left <= rect2.right+2 && rect1.left >= rect2.right-10){
+                        //console.log("Left")
+                        HorseArray[i].value = String(2)+","+String((Math.random()*3.9-1.9))
+                        HorseArray[j].value = String(((-2)))+","+String((Math.random()*3.9-1.9))
+                        
+                    }
+                    if(rect1.top <= rect2.bottom+2 && rect1.top >= rect2.bottom-10){
+                        HorseArray[i].value = String((Math.random()*3.9-1.9))+","+String(2)
+                        HorseArray[j].value = String((Math.random()*3.9-1.9))+","+String(-2)
+                        //console.log("Bottom")
+                    }
+                    if(rect1.bottom >= rect2.top-2 && rect1.bottom <= rect2.top+10){
+                        HorseArray[i].value = String((Math.random()*3.9-1.9))+","+String(-2)
+                        HorseArray[j].value = String((Math.random()*3.9-1.9))+","+String(2)
+                        //console.log("Top")
+                    }
+                
+                }
+            }
+        }
+        
+        //console.log(parseFloat(HorseArray[i].style.left)+(parseFloat(HorseArray[i].value.split(",")[0])*1.2))
+        rect1 = HorseArray[i].getBoundingClientRect()
+        for(let j = 0;j<BoundaryArray.length;j++){
+            rect2 = BoundaryArray[j].getBoundingClientRect()
+            var overlap = !(rect1.right < rect2.left || 
+                rect1.left > rect2.right || 
+                rect1.bottom < rect2.top || 
+                rect1.top > rect2.bottom)
+            if(overlap){
+                //console.log("OVERLAP")
+                if(rect1.right >= rect2.left-2 && rect1.right <= rect2.left+10){// && rect1.top <= rect2.top && rect1.bottom >= rect2.bottom){
+                    
+                    HorseArray[i].value = String(((-2)))+","+String((Math.random()*3.9-1.9))
+                    //console.log("Right")
+                }
+                if(rect1.left <= rect2.right+2 && rect1.left >= rect2.right-10 ){//&& rect1.top <= rect2.top && rect1.bottom >= rect2.bottom){
+                    //console.log("Left")
+                    HorseArray[i].value = String(2)+","+String((Math.random()*3.9-1.9))
+                    
+                }
+                if(rect1.top <= rect2.bottom+2 && rect1.top >= rect2.bottom-10){// && rect1.left >= rect2.left && rect1.right <= rect2.right ){
+                    //HorseArray[i].style.top = ((parseFloat(HorseArray[i].style.top)-2))+"px"
+                    HorseArray[i].value = String((Math.random()*3.9-1.9))+","+String(2)
+                    //console.log("Bottom")
+                }
+                //console.log(rect1.bottom,rect2.top-0.2)
+                if(rect1.bottom >= rect2.top-2 && rect1.bottom <= rect2.top+10){
+                    HorseArray[i].value = String((Math.random()*3.9-1.9))+","+String(-2)
+                    console.log("Top")
+                }
+            }
+        }
+        
+        rect2 = document.getElementById("Reward").getBoundingClientRect()
+        var overlap = !(rect1.right < rect2.left || 
+            rect1.left > rect2.right || 
+            rect1.bottom < rect2.top || 
+            rect1.top > rect2.bottom)
+        if(overlap){
+            //console.log("OVERLAP")
+            if(document.getElementById("BetMade")){
+
+            
+                if(document.getElementById("BetMade").innerHTML.split(": ")[1] == HorseArray[i].style.backgroundColor){
+                    document.getElementById("Win").innerHTML = "Win: "+(parseInt(document.getElementById("Win").innerHTML.split(":")[1])+1)
+                    alert("Won: "+HorseArray[i].style.backgroundColor+"\n You won 2 schmeckles")
+                    Initialisation()
+                }else if(document.getElementById("BetMade").innerHTML.split(": ")[1] != HorseArray[i].style.backgroundColor){
+                    alert("Won: "+HorseArray[i].style.backgroundColor+"\n You lost 200 schmeckles")
+                    document.getElementById("Lost").innerHTML = "Lost: "+(parseInt(document.getElementById("Lost").innerHTML.split(":")[1])+1)
+                    Initialisation()
+                }
+            }
+            else{
+                alert("Won: "+HorseArray[i].style.backgroundColor+"\n You never made a bet, smart")
+                Initialisation()
+            }
+            
+        }
+        
+            
+        
+        
+    }
+    for(let i = 0;i<HorseArray.length;i++){
+        LeftBoundary = document.getElementById("LeftBoundary")
+        RightBoundary = document.getElementById("RightBoundary")
+
+        TopBoundary = document.getElementById("TopBoundary")
+        BottomBoundary = document.getElementById("BottomBoundary")
+        if(parseFloat(HorseArray[i].style.left) < parseFloat(RightBoundary.style.left) && parseFloat(HorseArray[i].style.left) > parseFloat(LeftBoundary.style.left)){
+            HorseArray[i].style.left = ((parseFloat(HorseArray[i].style.left)+(parseFloat(HorseArray[i].value.split(",")[0]))))+"px"
+            
+        }
+        else if(parseFloat(HorseArray[i].style.left) >= parseFloat(RightBoundary.style.left)){
+            HorseArray[i].style.left = ((parseFloat(HorseArray[i].style.left)-20))+"px"
+            HorseArray[i].value = String(-2)+","+String((Math.random()*3.9-1.9))
+        }
+        else if(parseFloat(HorseArray[i].style.left) <= parseFloat(LeftBoundary.style.left)){
+            HorseArray[i].style.left = ((parseFloat(HorseArray[i].style.left)+20))+"px"
+            HorseArray[i].value = String(2)+","+String((Math.random()*3.9-1.9))
+        }
+
+        if(parseFloat(HorseArray[i].style.top) < parseFloat(BottomBoundary.style.top) && parseFloat(HorseArray[i].style.top) > parseFloat(TopBoundary.style.top)){
+            HorseArray[i].style.top = ((parseFloat(HorseArray[i].style.top)+(parseFloat(HorseArray[i].value.split(",")[1]))))+"px"
+            
+        }
+        else if(parseFloat(HorseArray[i].style.top) >= parseFloat(BottomBoundary.style.top)){
+            HorseArray[i].style.top = ((parseFloat(HorseArray[i].style.top)-20))+"px"
+            HorseArray[i].value = String((Math.random()*3.9-1.9))+","+String(-2)
+        }
+        else if(parseFloat(HorseArray[i].style.top) <= parseFloat(TopBoundary.getBoundingClientRect().bottom)){
+            HorseArray[i].style.top = ((parseFloat(HorseArray[i].style.top)+20))+"px"
+            HorseArray[i].value = String((Math.random()*3.9-1.9))+","+String(2)
+            
+        }
+    }
+}, 5);
+</script>
+</body>
